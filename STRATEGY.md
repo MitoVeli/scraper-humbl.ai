@@ -64,7 +64,16 @@ If the page is dynamic → fall back to `Playwright`
 
 This adaptive strategy improves performance, reduces resource consumption, and makes the system more scalable across different site structures.
 
-### 2. Logging & Exception Handling
+### 2. Automatic Detection of New Potential Categories
+Currently, the job only checks a predefined set of static URLs. However, this approach may fall short if new categories are added or existing ones are modified. To address this, the functionality of the weekly job can be extended.
+
+For example, the scraper can start from the homepage, extract all internal links, and then visit each page to check for game card sections. If such sections are found, those pages can be flagged and stored as valid game sources.
+
+This way, newly added categories or hidden game sections can be automatically discovered and scraped—without requiring manual updates to the codebase.
+
+Optionally, the system can also trigger a notification (e.g., “New category detected and scraped”) to inform developers or operators about newly discovered content.
+
+### 3. Logging & Exception Handling
 
 The current implementation lacks structured logging and error reporting. For production-grade reliability:
 
@@ -73,7 +82,7 @@ The current implementation lacks structured logging and error reporting. For pro
 
 This is especially critical for these kind of scraping jobs, which are sensitive to frontend changes and anti-bot mechanisms.
 
-### 3. Anti-Bot Evasion
+### 4. Anti-Bot Evasion
 
 To improve resilience against bot protection, the system can be extended with:
 
